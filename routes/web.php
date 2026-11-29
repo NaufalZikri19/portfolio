@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 $projectsData = [
     'gumbreg' => [
@@ -29,15 +30,19 @@ $projectsData = [
     ],
 ];
 
-Route::get('/', function () {
-    return view('portfolio');
+Route::get('/', function () use ($projectsData) {
+    return Inertia::render('Portfolio', [
+        'projects' => $projectsData,
+    ]);
 });
 
 Route::get('/project/{slug}', function ($slug) use ($projectsData) {
     if (!array_key_exists($slug, $projectsData)) {
         abort(404);
     }
-    return view('portfolio.case-study', ['project' => $projectsData[$slug]]);
+    return Inertia::render('CaseStudy', [
+        'project' => $projectsData[$slug],
+    ]);
 });
 
 Route::get('/cv/{filename}', function ($filename) {
@@ -48,6 +53,5 @@ Route::get('/cv/{filename}', function ($filename) {
     return response()->file($path, [
         'Content-Type' => 'application/pdf',
         'Content-Disposition' => 'inline; filename="' . $filename . '"',
-        'Cache-Control' => 'public, max-age=86400',
     ]);
-})->where('filename', '.*\.pdf$');
+});
