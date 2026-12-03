@@ -4,6 +4,7 @@ import { motion, useSpring, useMotionValue } from 'framer-motion';
 interface MagneticButtonProps {
     children: React.ReactNode;
     className?: string;
+    fullWidth?: boolean;
     href?: string;
     onClick?: (e: React.MouseEvent) => void;
     strength?: number;
@@ -16,6 +17,7 @@ interface MagneticButtonProps {
 export const MagneticButton: React.FC<MagneticButtonProps> = ({
     children,
     className = '',
+    fullWidth = false,
     href,
     onClick,
     strength = 0.22,
@@ -60,13 +62,15 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         y.set(0);
     };
 
+    const widthClasses = fullWidth ? 'block w-full sm:inline-block sm:w-auto' : 'inline-block';
+
     const content = (
         <motion.div
             ref={ref}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ x: springX, y: springY }}
-            className="inline-block"
+            className={widthClasses}
         >
             {children}
         </motion.div>
@@ -80,7 +84,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
                 target={target}
                 rel={rel}
                 aria-label={ariaLabel}
-                className={`inline-block ${className}`}
+                className={`${widthClasses} ${className}`}
             >
                 {content}
             </a>
@@ -92,7 +96,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
             type={type}
             onClick={onClick}
             aria-label={ariaLabel}
-            className={`inline-block ${className}`}
+            className={`${widthClasses} ${className}`}
         >
             {content}
         </button>

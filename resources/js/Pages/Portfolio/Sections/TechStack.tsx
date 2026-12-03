@@ -1,34 +1,36 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SpotlightCard } from '@/Components/UI';
 
 export const TechStack: React.FC = () => {
+    const shouldReduceMotion = Boolean(useReducedMotion());
     const categories = [
         {
-            subtitle: 'Sistem & Basis Data',
-            title: 'Backend & Arsitektur Basis Data',
-            desc: 'Merancang fondasi server yang kokoh, arsitektur MVC modular, keamanan otorisasi Role-Based Access Control (RBAC), serta pemodelan skema relasional dengan kueri SQL teroptimasi.',
-            skills: ['Laravel', 'PHP 8.2+', 'MySQL Relational', 'PostgreSQL', 'RESTful API'],
+            subtitle: 'Analisis, ERP & Proses Bisnis',
+            title: 'Analisis Bisnis, System Workflow & Odoo ERP',
+            desc: 'Memetakan alur proses bisnis operasional, menyusun struktur alur kerja dan alur data sistem, serta mengonfigurasi modul Odoo ERP untuk rantai pasok, produksi, stok, dan distribusi.',
+            skills: ['Analisis Proses Bisnis', 'System Workflow', 'Odoo ERP', 'Supply Chain & POS', 'MS Office (Excel, Word, PPT)'],
+            highlights: ['Analisis Proses Bisnis', 'Odoo ERP'],
         },
         {
-            subtitle: 'Otomasi & Kecerdasan Sistem',
-            title: 'Integrasi AI & Enterprise ERP',
-            desc: 'Menghubungkan model AI untuk layanan informasi otomatis 24/7 dan mengkustomisasi alur ERP Odoo untuk digitalisasi rantai pasok, manajemen inventaris, dan transaksi kasir (POS).',
-            skills: ['Google Gemini AI', 'Odoo ERP', 'Python', 'Chatbot Workflow', 'POS Integration'],
-            highlights: ['Google Gemini AI', 'Odoo ERP'],
+            subtitle: 'Operasional TI & Infrastruktur',
+            title: 'IT Operations & Infrastructure Monitoring',
+            desc: 'Mendukung keandalan operasional jaringan dan infrastruktur TI harian, mulai dari pemantauan Sentral Telepon Otomat (STO), inspeksi power backup genset, hingga pemrograman modul Base Unit PLC.',
+            skills: ['IT Operations', 'Monitoring STO', 'Inspeksi Genset', 'Base Unit PLC', 'Pelaporan Operasional'],
+            highlights: ['IT Operations'],
         },
         {
-            subtitle: 'Antarmuka Pengguna Modern',
-            title: 'Frontend & Rekayasa Antarmuka',
-            desc: 'Mengutamakan kecepatan muat, tata letak responsif ramah mobile, arsitektur komponen React modular, serta kepatuhan standar kontras tinggi untuk kenyamanan membaca.',
-            skills: ['React & TSX', 'Inertia.js', 'Tailwind CSS', 'Framer Motion', 'Vite Bundler', 'Semantic HTML5'],
-            highlights: ['React & TSX', 'Inertia.js'],
+            subtitle: 'Basis Data & Pengembangan Teknis',
+            title: 'SQL, Basis Data Relasional & Rekayasa Web',
+            desc: 'Mengelola dan merekapitulasi data operasional dengan kueri SQL (INNER JOIN, GROUP BY), merancang basis data MySQL/PostgreSQL, serta membangun aplikasi web Laravel dan integrasi Google Gemini AI.',
+            skills: ['SQL (INNER JOIN, GROUP BY)', 'MySQL', 'PostgreSQL', 'Laravel & PHP', 'Google Gemini AI API'],
+            highlights: ['SQL (INNER JOIN, GROUP BY)', 'Laravel & PHP'],
         },
         {
-            subtitle: 'Alur Kerja & Perkakas',
-            title: 'Alat Pengembangan & Operasional',
-            desc: 'Disiplin version control, simulasi server pengembangan lokal, pengujian endpoint API terisolasi, serta pengolahan dan rekapitulasi data bisnis terstruktur.',
-            skills: ['Git & GitHub', 'Laragon Server', 'Postman API', 'Advanced MS Excel', 'Linux Bash'],
+            subtitle: 'Non-Teknis & Kolaborasi',
+            title: 'Komunikasi Lintas-Tim & Soft Skills',
+            desc: 'Menjadi penghubung efektif antara kebutuhan operasional bisnis dan tim teknis pengembang, didukung kemampuan pemecahan masalah, kolaborasi tim, manajemen waktu, dan adaptabilitas.',
+            skills: ['Komunikasi Lintas-Tim', 'Problem Solving', 'Kolaborasi Tim', 'Manajemen Waktu', 'Adaptabilitas'],
         },
     ];
 
@@ -37,10 +39,10 @@ export const TechStack: React.FC = () => {
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
                     className="border-b border-[#1c202a] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
                 >
                     <div>
@@ -58,10 +60,10 @@ export const TechStack: React.FC = () => {
                     {categories.map((cat, idx) => (
                         <motion.div
                             key={cat.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-50px' }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
+                            transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : idx * 0.1 }}
                         >
                             <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between">
                                 <div>

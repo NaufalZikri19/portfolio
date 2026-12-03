@@ -1,37 +1,38 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SpotlightCard } from '@/Components/UI';
 
 export const Services: React.FC = () => {
+    const shouldReduceMotion = Boolean(useReducedMotion());
     const services = [
         {
-            category: 'Aplikasi Web',
-            title: 'Rekayasa Aplikasi Web End-to-End',
-            desc: 'Membangun sistem web kustom dari arsitektur backend, skema basis data relasional, hingga antarmuka pengguna responsif yang cepat dan aman.',
+            category: 'Business & System Analysis',
+            title: 'Analisis Proses Bisnis & Alur Sistem',
+            desc: 'Menerjemahkan kebutuhan operasional bisnis menjadi struktur alur kerja (system workflow), spesifikasi fungsional, dan pemodelan basis data relasional yang rapi.',
             points: [
-                'Pengembangan aplikasi web berbasis framework Laravel & MySQL.',
-                'Penerapan manajemen akses berbasis peran (RBAC) & sistem autentikasi aman.',
-                'Desain antarmuka responsif modern dengan Tailwind CSS & React.',
+                'Pemetaan proses bisnis eksisting dan identifikasi bottleneck operasional.',
+                'Perancangan struktur alur data, validasi aturan bisnis, dan skema relasional SQL.',
+                'Dokumentasi teknis dan komunikasi lintas-tim bersama tim pengembang.',
             ],
         },
         {
-            category: 'Sistem Enterprise',
-            title: 'Implementasi & Kustomisasi Odoo ERP',
-            desc: 'Mendigitalisasi alur proses bisnis usaha, peternakan, maupun UMKM guna meniadakan keterlambatan rekapitulasi data dan kesalahan stok manual.',
+            category: 'ERP Specialist',
+            title: 'Implementasi & Konfigurasi Odoo ERP',
+            desc: 'Mendigitalisasi alur proses bisnis usaha maupun UMKM guna menyatukan pencatatan produksi, stok, dan distribusi dalam satu sistem ERP terintegrasi.',
             points: [
-                'Analisis proses bisnis eksisting & pemetaan modul ERP sesuai kebutuhan.',
+                'Pemetaan proses operasional harian dan kebutuhan modul Odoo ERP.',
                 'Konfigurasi rantai pasok (Supply Chain), inventaris, dan Point of Sale (POS).',
-                'Pelacakan batch produksi harian dan akurasi rekapitulasi data keuangan.',
+                'Menurunkan beban rekapitulasi manual dan menjaga akurasi stok real-time.',
             ],
         },
         {
-            category: 'Kecerdasan Buatan',
-            title: 'Integrasi Kecerdasan Buatan (AI)',
-            desc: 'Menghubungkan API kecerdasan buatan terdepan (seperti Google Gemini AI) ke dalam aplikasi web guna memberikan interaksi cerdas otomatis.',
+            category: 'IT Operations & Web Support',
+            title: 'Operasional TI, Data SQL & Solusi Web',
+            desc: 'Mendukung operasional infrastruktur TI harian, pengolahan & pelaporan data berbasis SQL, serta pengembangan aplikasi web Laravel dan integrasi Google Gemini AI.',
             points: [
-                'Pembangunan asisten AI chatbot interaktif untuk layanan informasi 24/7.',
-                'Prompt engineering berbasis konteks data bisnis agar jawaban akurat & aman.',
-                'Pemangkasan beban operasional admin hingga 60% dengan otomatisasi cerdas.',
+                'Pengolahan dan rekapitulasi data operasional menggunakan kueri SQL (INNER JOIN, GROUP BY).',
+                'Dukungan operasional TI & pemantauan kesiapan infrastruktur (STO, Genset, PLC).',
+                'Pengembangan sistem end-to-end berbasis Laravel, MySQL, dan API Google Gemini AI.',
             ],
         },
     ];
@@ -41,10 +42,10 @@ export const Services: React.FC = () => {
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
                     className="border-b border-[#1c202a] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
                 >
                     <div>
@@ -62,10 +63,10 @@ export const Services: React.FC = () => {
                     {services.map((item, idx) => (
                         <motion.div
                             key={item.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-50px' }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
+                            transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : idx * 0.1 }}
                         >
                             <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between">
                                 <div>
@@ -94,7 +95,7 @@ export const Services: React.FC = () => {
                                 <div className="pt-4 border-t border-[#1c202a]">
                                     <a
                                         href="#contact"
-                                        className="text-xs font-label-mono text-accent hover:underline transition-all inline-block"
+                                        className="text-xs font-label-mono text-accent hover:underline transition-all inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0"
                                     >
                                         Konsultasikan Kebutuhan
                                     </a>

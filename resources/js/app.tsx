@@ -5,7 +5,7 @@ import 'lenis/dist/lenis.css';
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 
-const defaultTitle = 'Naufal Zikri Hilmy — Portofolio Spesialis Sistem Informasi & Web Developer';
+const defaultTitle = 'Naufal Zikri Hilmy — Business & System Analyst • ERP & IT Operations';
 
 createInertiaApp({
     title: (title) => (title ? title : defaultTitle),

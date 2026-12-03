@@ -15,10 +15,10 @@ export default function Portfolio({ projects }: PortfolioPageProps) {
     return (
         <AppLayout>
             <Head>
-                <title>Naufal Zikri Hilmy — Portofolio Sistem Informasi & Web Developer</title>
+                <title>Naufal Zikri Hilmy — Business &amp; System Analyst • ERP &amp; IT Operations</title>
                 <meta
                     name="description"
-                    content="Portofolio resmi Naufal Zikri Hilmy. Lulusan S1 Sistem Informasi Universitas Telkom Purwokerto (IPK 3.82) dan BNSP Certified Web Developer."
+                    content="Portofolio resmi Naufal Zikri Hilmy. Lulusan S1 Sistem Informasi Universitas Telkom Purwokerto (IPK 3,82 / 4,00) — Business & System Analyst, Odoo ERP, IT Operations, dan BNSP Certified Web Developer."
                 />
             </Head>
 

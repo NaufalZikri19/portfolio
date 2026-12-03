@@ -1,29 +1,30 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SpotlightCard } from '@/Components/UI';
 
 export const Process: React.FC = () => {
+    const shouldReduceMotion = Boolean(useReducedMotion());
     const phases = [
         {
             num: '01',
-            tag: 'Analisis & Desain',
-            title: 'Analisis Kebutuhan & Perancangan Skema',
-            desc: 'Membedah alur operasional bisnis secara mendalam untuk mengidentifikasi bottleneck manual, merumuskan spesifikasi fungsional, dan merancang arsitektur basis data relasional ternormalisasi.',
-            output: 'Output: Skema ERD & Spesifikasi Arsitektur',
+            tag: 'Pemetaan Bisnis',
+            title: 'Analisis Proses Bisnis & Kebutuhan',
+            desc: 'Membedah alur operasional harian secara langsung untuk menemukan hambatan pencatatan manual, merumuskan kebutuhan fungsional, dan menyusun alur sistem yang terstruktur.',
+            output: 'Output: Pemetaan Workflow & Spesifikasi Sistem',
         },
         {
             num: '02',
-            tag: 'Pengembangan',
-            title: 'Rekayasa Modular & Integrasi AI',
-            desc: 'Mengembangkan kode backend modular berbasis Laravel atau konfigurasi modul ERP Odoo, mengintegrasikan Google Gemini AI via REST API, serta memvalidasi kueri basis data bebas bug.',
-            output: 'Output: Aplikasi Teruji & Integrasi Model AI',
+            tag: 'Perancangan & Konfigurasi',
+            title: 'Struktur Data, ERP & Implementasi',
+            desc: 'Merancang skema basis data relasional (MySQL/SQL), mengonfigurasi modul operasional Odoo ERP, atau membangun sistem Laravel dan integrasi API Google Gemini AI bersama tim.',
+            output: 'Output: Modul ERP / Sistem Terintegrasi',
         },
         {
             num: '03',
-            tag: 'Peluncuran',
-            title: 'Peluncuran Server & Pengukuran Dampak',
-            desc: 'Menerapkan sistem ke server produksi dengan konfigurasi domain kustom & sertifikat SSL aman, menyediakan panduan teknis operasional, dan mengukur efisiensi sistem riil.',
-            output: 'Output: Live Production & Dokumentasi Lengkap',
+            tag: 'Operasional & Evaluasi',
+            title: 'Validasi Operasional & Pengukuran Dampak',
+            desc: 'Memastikan sistem berjalan stabil dalam operasional harian, memantau kesiapan alur kerja dan data laporan, serta mengukur efisiensi nyata dibanding proses manual.',
+            output: 'Output: Sistem Stabil & Dampak Terukur',
         },
     ];
 
@@ -32,10 +33,10 @@ export const Process: React.FC = () => {
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
                     className="border-b border-[#1c202a] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
                 >
                     <div>
@@ -53,10 +54,10 @@ export const Process: React.FC = () => {
                     {phases.map((phase, idx) => (
                         <motion.div
                             key={phase.num}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-50px' }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
+                            transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : idx * 0.1 }}
                         >
                             <SpotlightCard className="h-full flex flex-col p-6 sm:p-8 justify-between">
                                 <div>
