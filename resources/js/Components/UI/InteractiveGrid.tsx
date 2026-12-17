@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion';
 
 interface InteractiveGridProps {
     className?: string;
@@ -13,10 +13,13 @@ export const InteractiveGrid: React.FC<InteractiveGridProps> = ({
     glowSize = 450,
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
+    const shouldReduceMotion = Boolean(useReducedMotion());
     const mouseX = useMotionValue(-1000);
     const mouseY = useMotionValue(-1000);
 
     useEffect(() => {
+        if (shouldReduceMotion) return;
+
         const handleMouseMove = (e: MouseEvent) => {
             if (window.matchMedia('(pointer: coarse)').matches) return;
             if (!containerRef.current) return;
@@ -40,7 +43,7 @@ export const InteractiveGrid: React.FC<InteractiveGridProps> = ({
             window.removeEventListener('mousemove', handleMouseMove);
             document.removeEventListener('mouseleave', handleMouseLeave);
         };
-    }, [mouseX, mouseY]);
+    }, [mouseX, mouseY, shouldReduceMotion]);
 
     return (
         <div
@@ -70,9 +73,10 @@ export const InteractiveGrid: React.FC<InteractiveGridProps> = ({
                 <rect width="100%" height="100%" strokeWidth={0} fill="url(#base-grid-pattern)" />
             </svg>
 
-            {/* Interactive illuminated grid following cursor (desktop only) */}
-            <motion.div
-                className="hidden md:block absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,white_30%,transparent_75%)]"
+            {/* Interactive illuminated grid following cursor (desktop only, respects reduced motion) */}
+            {!shouldReduceMotion && (
+                <motion.div
+                    className="hidden md:block absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,white_30%,transparent_75%)]"
                 style={{
                     WebkitMaskImage: useMotionTemplate`radial-gradient(${glowSize}px circle at ${mouseX}px ${mouseY}px, white, transparent 75%)`,
                     maskImage: useMotionTemplate`radial-gradient(${glowSize}px circle at ${mouseX}px ${mouseY}px, white, transparent 75%)`,
@@ -99,6 +103,7 @@ export const InteractiveGrid: React.FC<InteractiveGridProps> = ({
                     <rect width="100%" height="100%" strokeWidth={0} fill="url(#glow-grid-pattern)" />
                 </svg>
             </motion.div>
+            )}
         </div>
     );
 };

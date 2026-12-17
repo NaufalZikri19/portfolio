@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
                         >
                             GitHub
                         </a>
-                        <span className="text-border-light">•</span>
+                        <span aria-hidden="true" className="text-border-light">•</span>
                         <a
                             href="https://www.linkedin.com/in/naufal-zikri-hilmy-4a37bb251"
                             target="_blank"
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
                         >
                             LinkedIn
                         </a>
-                        <span className="text-border-light">•</span>
+                        <span aria-hidden="true" className="text-border-light">•</span>
                         <a
                             href="https://wa.me/6282198487319"
                             target="_blank"
@@ -64,11 +64,9 @@ export const Footer: React.FC = () => {
                         >
                             WhatsApp
                         </a>
-                        <span className="text-border-light">•</span>
+                        <span aria-hidden="true" className="text-border-light">•</span>
                         <a
-                            href="https://mail.google.com/mail/?view=cm&fs=1&to=naufal.zikri19@gmail.com&su=Inquiry%20Rekrutmen%20/%20Proyek%20-%20Naufal%20Zikri"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="mailto:naufal.zikri19@gmail.com?subject=Inquiry%20Rekrutmen%20%2F%20Proyek%20-%20Naufal%20Zikri"
                             className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-accent transition-colors"
                         >
                             Email

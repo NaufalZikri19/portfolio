@@ -7,11 +7,10 @@ import { Experience } from './Portfolio/Sections/Experience';
 import { Projects } from './Portfolio/Sections/Projects';
 import { TechStack } from './Portfolio/Sections/TechStack';
 import { Services } from './Portfolio/Sections/Services';
-import { Process } from './Portfolio/Sections/Process';
 import { Contact } from './Portfolio/Sections/Contact';
 import { PortfolioPageProps } from '@/types';
 
-export default function Portfolio({ projects }: PortfolioPageProps) {
+export default function Portfolio({ projects, cvUrl }: PortfolioPageProps) {
     return (
         <AppLayout>
             <Head>
@@ -22,13 +21,12 @@ export default function Portfolio({ projects }: PortfolioPageProps) {
                 />
             </Head>
 
-            <Hero />
+            <Hero cvUrl={cvUrl} />
             <About />
             <Experience />
             <Projects projects={projects} />
             <TechStack />
             <Services />
-            <Process />
             <Contact />
         </AppLayout>
     );

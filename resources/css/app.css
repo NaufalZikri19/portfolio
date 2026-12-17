@@ -21,8 +21,8 @@
     --color-accent-hover: #b3c8ff;
     --color-on-accent: #080d18;
     --color-on-surface: #f8fafc;
-    --color-on-surface-variant: #94a3b8;
-    --color-on-surface-subtle: #64748b;
+    --color-on-surface-variant: #9fb0c6;
+    --color-on-surface-subtle: #7e8fa8;
     --color-error: #ef4444;
 
     --font-headline-md: 'Montserrat', sans-serif;
@@ -53,6 +53,15 @@
 }
 input, textarea {
     caret-color: #9bb8ff;
+}
+
+/* Anchor offset & underline polish */
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+a {
+    text-underline-offset: 0.2em;
 }
 
 /* Accessibility focus state */

@@ -68,7 +68,7 @@ const HeroPortrait: React.FC<HeroPortraitProps> = ({ heroRef, shouldReduceMotion
     };
 
     return (
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+        <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
             {/* Stationary pointer sensor keeping hit target stable */}
             <div
                 ref={sensorRef}
@@ -169,9 +169,19 @@ const HeroPortrait: React.FC<HeroPortraitProps> = ({ heroRef, shouldReduceMotion
     );
 };
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+    cvUrl?: string | null;
+}
+
+export const Hero: React.FC<HeroProps> = ({ cvUrl }) => {
     const heroRef = useRef<HTMLElement>(null);
     const shouldReduceMotion = Boolean(useReducedMotion());
+
+    const keyMetrics = [
+        { value: '3.82 / 4.00', label: 'IPK S1 Sistem Informasi' },
+        { value: 'BNSP CWDev', label: 'Sertifikasi Profesi Nasional' },
+        { value: '2 Sistem Live', label: 'Odoo ERP & Laravel AI' },
+    ];
 
     return (
         <section
@@ -194,7 +204,7 @@ export const Hero: React.FC = () => {
                                 ? { duration: 0.25 }
                                 : { duration: 0.6, ease: EASE_OUT_EXPO }
                         }
-                        className="lg:col-span-7 flex flex-col items-start text-left"
+                        className="lg:col-span-7 min-w-0 flex flex-col items-start text-left"
                     >
                         {/* Role Tag (calm solid dot per design system) */}
                         <div className="mb-4 inline-flex items-start sm:items-center gap-2 px-3 py-1.5 rounded-2xl sm:rounded-full bg-[#0f1117]/90 border border-[#1c202a] backdrop-blur-sm max-w-full">
@@ -215,23 +225,44 @@ export const Hero: React.FC = () => {
                         {/* Brief Bio Narrative */}
                         <p className="mb-8 max-w-[48ch] font-body-md text-base sm:text-lg text-on-surface-variant leading-relaxed [text-wrap:pretty]">
                             Menerjemahkan kebutuhan operasional bisnis menjadi alur sistem terstruktur, basis data relasional,
-                            konfigurasi Odoo ERP, dan dukungan operasional TI yang terukur—ditopang latar belakang rekayasa
+                            konfigurasi Odoo ERP, dan dukungan operasional TI yang terukur ditopang latar belakang rekayasa
                             perangkat lunak.
                         </p>
 
                         {/* Actions with Magnetic spring physics */}
-                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-0 lg:mb-2">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                             <MagneticButton href="#contact" strength={0.25}>
-                                <span className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 font-body-md text-xs font-semibold tracking-wide text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shadow-[0_0_20px_rgba(155,184,255,0.2)]">
+                                <span className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 font-body-md text-xs font-semibold tracking-wide text-on-accent transition-colors hover:bg-accent-hover cursor-pointer shadow-[0_0_20px_rgba(155,184,255,0.2)]">
                                     Hubungi Saya
                                 </span>
                             </MagneticButton>
                             <MagneticButton href="#projects" strength={0.2}>
-                                <span className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-[#0f1117]/90 border border-[#1c202a] px-6 py-2.5 font-body-md text-xs font-semibold tracking-wide text-white transition-colors hover:border-[#282d3b] hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer backdrop-blur-sm">
-                                    Lihat Projek Live
+                                <span className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-[#0f1117]/90 border border-[#1c202a] px-6 py-2.5 font-body-md text-xs font-semibold tracking-wide text-white transition-colors hover:border-[#282d3b] hover:text-accent cursor-pointer backdrop-blur-sm">
+                                    Lihat Proyek Live
                                 </span>
                             </MagneticButton>
+                            {cvUrl && (
+                                <MagneticButton href={cvUrl} target="_blank" rel="noopener noreferrer" strength={0.18}>
+                                    <span className="min-h-[44px] inline-flex items-center justify-center rounded-full bg-transparent border border-[#282d3b] px-5 py-2.5 font-label-mono text-xs font-medium text-on-surface-variant transition-colors hover:border-accent/50 hover:text-white cursor-pointer">
+                                        Unduh CV
+                                    </span>
+                                </MagneticButton>
+                            )}
                         </div>
+
+                        {/* Verified Key Proof Strip */}
+                        <dl className="w-full max-w-xl grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-[#1c202a]">
+                            {keyMetrics.map(metric => (
+                                <div key={metric.label} className="min-w-0">
+                                    <dt className="font-label-mono text-xs text-on-surface-subtle">
+                                        {metric.label}
+                                    </dt>
+                                    <dd className="font-headline-md font-bold text-base sm:text-lg text-white mt-0.5 tabular-nums">
+                                        {metric.value}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
                     </motion.div>
 
                     {/* Right / Portrait Column (5 cols on desktop) */}

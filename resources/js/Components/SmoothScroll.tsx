@@ -1,11 +1,18 @@
 import React from 'react';
 import { ReactLenis } from 'lenis/react';
+import { useReducedMotion } from 'framer-motion';
 
 interface SmoothScrollProps {
     children: React.ReactNode;
 }
 
 export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
+    const shouldReduceMotion = Boolean(useReducedMotion());
+
+    if (shouldReduceMotion) {
+        return <>{children}</>;
+    }
+
     return (
         <ReactLenis
             root

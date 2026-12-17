@@ -4,6 +4,26 @@ import { SpotlightCard, MagneticButton } from '@/Components/UI';
 
 export const About: React.FC = () => {
     const shouldReduceMotion = Boolean(useReducedMotion());
+
+    const credentials = [
+        { label: 'Pendidikan', val: 'S1 Sistem Informasi (2022–2026)', hl: false },
+        { label: 'Institusi', val: 'Telkom University Purwokerto', hl: false },
+        { label: 'IPK Kumulatif', val: '3.82 / 4.00', hl: true },
+        { label: 'Fokus Peran', val: 'Business & System Analyst • ERP & IT Ops', hl: false },
+        { label: 'Sertifikasi', val: 'BNSP CWDev (Juni 2026 – Juni 2029)', hl: false },
+        { label: 'Domisili', val: 'Purwokerto, Jawa Tengah', hl: false },
+        { label: 'Ketersediaan', val: 'Siap Berkontribusi Segera', hl: true },
+    ];
+
+    const competencies = [
+        'Analisis Proses Bisnis',
+        'System Workflow',
+        'Odoo ERP',
+        'SQL & Basis Data Relasional',
+        'IT Operations & Monitoring',
+        'Komunikasi Lintas-Tim',
+    ];
+
     return (
         <section className="py-16 sm:py-24 relative" id="about">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,66 +33,50 @@ export const About: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
                     transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
-                    className="border-b border-[#1c202a] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
+                    className="border-b border-[#1c202a] pb-6 mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
                 >
                     <div>
                         <h2 className="font-headline-md font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight [text-wrap:balance]">
                             Latar Belakang &amp; Fondasi
                         </h2>
                     </div>
-                    <div className="font-label-mono text-xs text-on-surface-subtle md:text-right max-w-sm">
+                    <p className="font-label-mono text-xs text-on-surface-subtle md:text-right max-w-sm tabular-nums">
                         S1 Sistem Informasi (Telkom University) • IPK 3.82 / 4.00 • BNSP CWDev
-                    </div>
+                    </p>
                 </motion.div>
 
-                {/* 2-Column Minimal Grid with Spotlight Cards */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                    {/* Left Column (7 cols): Narrative & Competencies */}
+                {/* 2-Column Grid: Concise Narrative (Left) + Credential Ledger (Right) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    {/* Left Column (7 cols): Concise Narrative & Core Competencies */}
                     <motion.div
                         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-50px' }}
-                        transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : 0.1 }}
-                        className="lg:col-span-7 flex flex-col gap-8"
+                        transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : 0.08 }}
+                        className="lg:col-span-7 min-w-0"
                     >
                         <SpotlightCard className="p-6 sm:p-8">
                             <h3 className="font-headline-md font-bold text-xl sm:text-2xl text-white mb-4 leading-snug [text-wrap:balance]">
                                 Menerjemahkan kebutuhan operasional bisnis menjadi struktur alur kerja dan solusi sistem yang terukur.
                             </h3>
 
-                            <div className="space-y-4 font-body-md text-sm sm:text-base text-on-surface-variant leading-relaxed [text-wrap:pretty]">
+                            <div className="space-y-4 font-body-md text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-[65ch] [text-wrap:pretty]">
                                 <p>
-                                    Saya adalah lulusan{' '}
+                                    Lulusan{' '}
                                     <strong className="text-white font-medium">
                                         S1 Sistem Informasi Universitas Telkom Purwokerto
                                     </strong>{' '}
-                                    dengan Indeks Prestasi Kumulatif{' '}
-                                    <strong className="text-white font-medium font-label-mono">
-                                        3.82 / 4.00
-                                    </strong>{' '}
-                                    dan fokus pada analisis proses bisnis, perancangan alur sistem, pengelolaan basis data
-                                    relasional, konfigurasi sistem ERP (<strong className="text-white font-medium">Odoo</strong>),
-                                    serta dukungan operasional TI.
+                                    (<span className="text-white font-medium font-label-mono tabular-nums">IPK 3.82 / 4.00</span>)
+                                    dengan fokus pada analisis proses bisnis, perancangan alur sistem, basis data relasional,
+                                    konfigurasi <strong className="text-white font-medium">Odoo ERP</strong>, dan dukungan
+                                    operasional TI.
                                 </p>
 
                                 <p>
-                                    Terbiasa menerjemahkan kebutuhan operasional menjadi struktur alur kerja yang efisien.
-                                    Saya juga memiliki latar belakang rekayasa perangkat lunak (<strong className="text-white font-medium">Laravel &amp; MySQL</strong>,
+                                    Ditopang latar belakang rekayasa perangkat lunak (<strong className="text-white font-medium">Laravel, MySQL</strong>,
                                     integrasi <strong className="text-white font-medium">Google Gemini AI</strong>) serta sertifikasi
-                                    nasional <strong className="text-white font-medium">BNSP Certified Web Developer (CWDev)</strong>{' '}
-                                    sebagai nilai tambah komunikasi lintas-tim bersama pengembang.
-                                </p>
-
-                                <p>
-                                    Pendekatan kerja saya berakar pada implementasi nyata: pemetaan rantai pasok berbasis Odoo ERP
-                                    pada usaha peternakan <strong className="text-white font-medium">Sirimby - Fresh Milk</strong> yang
-                                    memangkas rekapitulasi manual hingga 40%, serta perancangan sistem reservasi{' '}
-                                    <strong className="text-white font-medium">GumbregQuickBook</strong> yang meniadakan risiko
-                                    konflik jadwal hingga 0%.
-                                </p>
-
-                                <p>
-                                    Terstruktur, adaptif, dan siap berkontribusi pada posisi{' '}
+                                    nasional <strong className="text-white font-medium">BNSP Web Developer (CWDev)</strong> untuk
+                                    komunikasi lintas-tim yang presisi pada peran{' '}
                                     <strong className="text-white font-medium">Business Analyst</strong>,{' '}
                                     <strong className="text-white font-medium">System Analyst</strong>,{' '}
                                     <strong className="text-white font-medium">ERP Specialist</strong>, maupun{' '}
@@ -81,22 +85,15 @@ export const About: React.FC = () => {
                             </div>
 
                             {/* Competencies Tags */}
-                            <div className="mt-8 pt-6 border-t border-[#1c202a]">
+                            <div className="mt-7 pt-6 border-t border-[#1c202a]">
                                 <span className="font-label-mono text-xs text-on-surface-subtle uppercase tracking-wider block mb-3">
                                     Kompetensi Inti
                                 </span>
                                 <div className="flex flex-wrap gap-2">
-                                    {[
-                                        'Analisis Proses Bisnis',
-                                        'System Workflow',
-                                        'Odoo ERP',
-                                        'SQL & Basis Data Relasional',
-                                        'IT Operations & Monitoring',
-                                        'Komunikasi Lintas-Tim',
-                                    ].map(tag => (
+                                    {competencies.map(tag => (
                                         <span
                                             key={tag}
-                                            className="px-3 py-1 rounded text-xs font-label-mono bg-[#161922] border border-[#1c202a] text-on-surface-variant hover:text-white transition-colors"
+                                            className="px-3 py-1 rounded text-xs font-label-mono bg-[#161922] border border-[#1c202a] text-on-surface-variant"
                                         >
                                             {tag}
                                         </span>
@@ -111,8 +108,8 @@ export const About: React.FC = () => {
                         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-50px' }}
-                        transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : 0.2 }}
-                        className="lg:col-span-5 flex flex-col gap-6"
+                        transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : 0.16 }}
+                        className="lg:col-span-5 min-w-0"
                     >
                         <SpotlightCard className="p-6 sm:p-8">
                             <div className="pb-3 mb-2 border-b border-[#1c202a]">
@@ -122,38 +119,31 @@ export const About: React.FC = () => {
                             </div>
 
                             {/* Ledger Rows */}
-                            <div className="divide-y divide-[#1c202a] text-xs font-label-mono">
-                                {[
-                                    { label: 'Pendidikan:', val: 'S1 Sistem Informasi (2022–2026)', hl: false },
-                                    { label: 'Institusi:', val: 'Telkom University Purwokerto', hl: false },
-                                    { label: 'IPK Kumulatif:', val: '3.82 / 4.00', hl: true },
-                                    { label: 'Fokus Peran:', val: 'Business & System Analyst • ERP & IT Ops', hl: false },
-                                    { label: 'Sertifikasi:', val: 'BNSP CWDev (Juni 2026 – Juni 2029)', hl: false },
-                                    { label: 'Domisili:', val: 'Purwokerto, Jawa Tengah', hl: false },
-                                    { label: 'Ketersediaan:', val: 'Siap Berkontribusi Segera', hl: true },
-                                ].map((row, idx) => (
+                            <dl className="divide-y divide-[#1c202a] text-xs font-label-mono">
+                                {credentials.map(row => (
                                     <div
-                                        key={idx}
-                                        className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1"
+                                        key={row.label}
+                                        className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
                                     >
-                                        <span className="text-on-surface-subtle">{row.label}</span>
-                                        <span
-                                            className={`${row.hl ? 'text-accent font-semibold' : 'text-white font-medium'
-                                                } sm:text-right`}
+                                        <dt className="text-on-surface-subtle shrink-0">{row.label}</dt>
+                                        <dd
+                                            className={`min-w-0 [overflow-wrap:anywhere] tabular-nums ${
+                                                row.hl ? 'text-accent font-semibold' : 'text-white font-medium'
+                                            } sm:text-right`}
                                         >
                                             {row.val}
-                                        </span>
+                                        </dd>
                                     </div>
                                 ))}
-                            </div>
+                            </dl>
 
                             {/* Contact Shortcut */}
-                            <div className="mt-6 pt-5 border-t border-[#1c202a] flex items-center justify-between gap-4">
-                                <div>
-                                    <div className="text-[11px] font-label-mono text-on-surface-subtle">
+                            <div className="mt-6 pt-5 border-t border-[#1c202a] flex flex-wrap items-center justify-between gap-4">
+                                <div className="min-w-0">
+                                    <div className="text-xs font-label-mono text-on-surface-subtle">
                                         Jalur Komunikasi
                                     </div>
-                                    <div className="text-xs font-label-mono text-white mt-0.5">
+                                    <div className="text-xs font-label-mono text-white mt-0.5 tabular-nums">
                                         +62 821-9848-7319
                                     </div>
                                 </div>

@@ -1,39 +1,42 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { SpotlightCard } from '@/Components/UI';
 
 export const Services: React.FC = () => {
     const shouldReduceMotion = Boolean(useReducedMotion());
-    const services = [
+
+    const focusPillars = [
         {
-            category: 'Business & System Analysis',
-            title: 'Analisis Proses Bisnis & Alur Sistem',
-            desc: 'Menerjemahkan kebutuhan operasional bisnis menjadi struktur alur kerja (system workflow), spesifikasi fungsional, dan pemodelan basis data relasional yang rapi.',
-            points: [
-                'Pemetaan proses bisnis eksisting dan identifikasi bottleneck operasional.',
-                'Perancangan struktur alur data, validasi aturan bisnis, dan skema relasional SQL.',
-                'Dokumentasi teknis dan komunikasi lintas-tim bersama tim pengembang.',
-            ],
+            role: 'Business & System Analysis',
+            title: 'Proses Bisnis & Alur Sistem',
+            desc: 'Memetakan alur operasional eksisting, menyusun spesifikasi fungsional, dan merancang struktur basis data relasional SQL.',
         },
         {
-            category: 'ERP Specialist',
-            title: 'Implementasi & Konfigurasi Odoo ERP',
-            desc: 'Mendigitalisasi alur proses bisnis usaha maupun UMKM guna menyatukan pencatatan produksi, stok, dan distribusi dalam satu sistem ERP terintegrasi.',
-            points: [
-                'Pemetaan proses operasional harian dan kebutuhan modul Odoo ERP.',
-                'Konfigurasi rantai pasok (Supply Chain), inventaris, dan Point of Sale (POS).',
-                'Menurunkan beban rekapitulasi manual dan menjaga akurasi stok real-time.',
-            ],
+            role: 'ERP Specialist',
+            title: 'Implementasi Odoo ERP',
+            desc: 'Mengonfigurasi modul rantai pasok, stok, produksi, dan Point of Sale (POS) untuk mengurangi pencatatan manual.',
         },
         {
-            category: 'IT Operations & Web Support',
-            title: 'Operasional TI, Data SQL & Solusi Web',
-            desc: 'Mendukung operasional infrastruktur TI harian, pengolahan & pelaporan data berbasis SQL, serta pengembangan aplikasi web Laravel dan integrasi Google Gemini AI.',
-            points: [
-                'Pengolahan dan rekapitulasi data operasional menggunakan kueri SQL (INNER JOIN, GROUP BY).',
-                'Dukungan operasional TI & pemantauan kesiapan infrastruktur (STO, Genset, PLC).',
-                'Pengembangan sistem end-to-end berbasis Laravel, MySQL, dan API Google Gemini AI.',
-            ],
+            role: 'IT Operations & Web Support',
+            title: 'Operasional TI, SQL & Web',
+            desc: 'Pelaporan data SQL, pemantauan infrastruktur (STO, Genset, PLC), serta pengembangan aplikasi Laravel dan Google Gemini AI.',
+        },
+    ];
+
+    const workflowSteps = [
+        {
+            step: '01',
+            title: 'Pemetaan Bisnis',
+            detail: 'Identifikasi bottleneck operasional dan perumusan spesifikasi sistem.',
+        },
+        {
+            step: '02',
+            title: 'Struktur Data & ERP',
+            detail: 'Perancangan skema SQL, konfigurasi modul Odoo ERP, atau integrasi Laravel & AI.',
+        },
+        {
+            step: '03',
+            title: 'Validasi Operasional',
+            detail: 'Uji stabilitas di lingkungan produksi dan pengukuran efisiensi nyata.',
         },
     ];
 
@@ -46,64 +49,75 @@ export const Services: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
                     transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
-                    className="border-b border-[#1c202a] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
+                    className="border-b border-[#1c202a] pb-6 mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
                 >
                     <div>
                         <h2 className="font-headline-md font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight [text-wrap:balance]">
-                            Solusi Rekayasa &amp; Sistem
+                            Fokus Kontribusi &amp; Alur Kerja
                         </h2>
                     </div>
-                    <div className="font-label-mono text-xs text-on-surface-subtle md:text-right max-w-sm">
-                        Fokus pada efisiensi operasional, stabilitas backend, dan dampak bisnis nyata
-                    </div>
+                    <p className="font-label-mono text-xs text-on-surface-subtle md:text-right max-w-sm">
+                        Cakupan peran inti dan pendekatan terstruktur dari pemetaan hingga validasi produksi
+                    </p>
                 </motion.div>
 
-                {/* 3 Pillars Grid with Spotlight Card */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-                    {services.map((item, idx) => (
-                        <motion.div
-                            key={item.title}
-                            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: '-50px' }}
-                            transition={{ duration: shouldReduceMotion ? 0.25 : 0.5, delay: shouldReduceMotion ? 0 : idx * 0.1 }}
-                        >
-                            <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between">
-                                <div>
-                                    <div className="pb-3 mb-4 border-b border-[#1c202a] text-xs font-label-mono text-on-surface-subtle">
-                                        {item.category}
-                                    </div>
+                {/* Unified 1px-bordered Ledger Container (avoids stacked identical card walls) */}
+                <motion.div
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
+                    className="rounded-xl border border-[#1c202a] bg-[#0f1117] overflow-hidden"
+                >
+                    {/* Top Row: 3 Core Contribution Pillars */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#1c202a]">
+                        {focusPillars.map(item => (
+                            <div key={item.title} className="p-6 sm:p-8 min-w-0 flex flex-col gap-2.5">
+                                <span className="font-label-mono text-xs text-accent font-medium">
+                                    {item.role}
+                                </span>
+                                <h3 className="font-headline-md font-bold text-lg sm:text-xl text-white [text-wrap:balance]">
+                                    {item.title}
+                                </h3>
+                                <p className="font-body-md text-sm text-on-surface-variant leading-relaxed [text-wrap:pretty]">
+                                    {item.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
 
-                                    <h3 className="font-headline-md font-bold text-lg sm:text-xl text-white mb-3 [text-wrap:balance]">
-                                        {item.title}
-                                    </h3>
-
-                                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-6 [text-wrap:pretty]">
-                                        {item.desc}
-                                    </p>
-
-                                    <div className="space-y-2.5 font-body-md text-xs sm:text-sm text-on-surface-variant mb-6">
-                                        {item.points.map((pt, pIdx) => (
-                                            <div key={pIdx} className="text-on-surface-variant flex items-start gap-2">
-                                                <span className="w-1 h-1 rounded-full bg-accent/60 mt-2 shrink-0" />
-                                                <span>{pt}</span>
+                    {/* Bottom Row: Concise 3-Step Execution Flow */}
+                    <div className="border-t border-[#1c202a] bg-[#08090c]/60 px-6 sm:px-8 py-6">
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
+                                {workflowSteps.map(phase => (
+                                    <div key={phase.step} className="min-w-0 flex items-start gap-3">
+                                        <span className="font-label-mono text-xs font-semibold text-accent tabular-nums pt-0.5 shrink-0">
+                                            {phase.step}
+                                        </span>
+                                        <div className="min-w-0">
+                                            <div className="font-headline-md font-semibold text-sm text-white">
+                                                {phase.title}
                                             </div>
-                                        ))}
+                                            <p className="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed mt-0.5 [text-wrap:pretty]">
+                                                {phase.detail}
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
+                                ))}
+                            </div>
 
-                                <div className="pt-4 border-t border-[#1c202a]">
-                                    <a
-                                        href="#contact"
-                                        className="text-xs font-label-mono text-accent hover:underline transition-all inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0"
-                                    >
-                                        Konsultasikan Kebutuhan
-                                    </a>
-                                </div>
-                            </SpotlightCard>
-                        </motion.div>
-                    ))}
-                </div>
+                            <div className="lg:border-l lg:border-[#1c202a] lg:pl-6 shrink-0">
+                                <a
+                                    href="#contact"
+                                    className="min-h-[44px] inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#161922] border border-[#1c202a] hover:border-[#282d3b] text-xs font-label-mono text-accent hover:text-white transition-colors"
+                                >
+                                    Diskusikan Kebutuhan
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
             </div>
         </section>
     );

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
 interface TracingBeamProps {
     children: React.ReactNode;
@@ -8,6 +8,7 @@ interface TracingBeamProps {
 
 export const TracingBeam: React.FC<TracingBeamProps> = ({ children, className = '' }) => {
     const containerRef = useRef<HTMLDivElement>(null);
+    const shouldReduceMotion = Boolean(useReducedMotion());
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -33,17 +34,19 @@ export const TracingBeam: React.FC<TracingBeamProps> = ({ children, className = 
                 {/* Animated beam gradient line */}
                 <motion.div
                     className="absolute top-0 left-0 w-px origin-top bg-gradient-to-b from-accent via-accent/70 to-accent/20"
-                    style={{ height: lineHeight }}
+                    style={{ height: shouldReduceMotion ? '100%' : lineHeight }}
                 />
 
                 {/* Leading glowing dot */}
-                <motion.div
-                    className="absolute -left-[3px] w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(155,184,255,0.8)]"
-                    style={{
-                        top: lineHeight,
-                        opacity: dotOpacity,
-                    }}
-                />
+                {!shouldReduceMotion && (
+                    <motion.div
+                        className="absolute -left-[3px] w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(155,184,255,0.8)]"
+                        style={{
+                            top: lineHeight,
+                            opacity: dotOpacity,
+                        }}
+                    />
+                )}
             </div>
 
             {/* Content area with left padding for desktop beam */}

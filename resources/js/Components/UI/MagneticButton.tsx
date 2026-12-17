@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { Link } from '@inertiajs/react';
+import { motion, useSpring, useMotionValue, useReducedMotion } from 'framer-motion';
 
 interface MagneticButtonProps {
     children: React.ReactNode;
@@ -27,6 +28,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     ariaLabel,
 }) => {
     const ref = useRef<HTMLDivElement>(null);
+    const shouldReduceMotion = Boolean(useReducedMotion());
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -36,7 +38,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     const springY = useSpring(y, springConfig);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!ref.current) return;
+        if (shouldReduceMotion || !ref.current) return;
         // Don't apply magnetic effect on coarse/touch pointers
         if (window.matchMedia('(pointer: coarse)').matches) return;
 
@@ -63,13 +65,18 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     };
 
     const widthClasses = fullWidth ? 'block w-full sm:inline-block sm:w-auto' : 'inline-block';
+    const focusClasses =
+        'rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090c]';
 
     const content = (
         <motion.div
             ref={ref}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            style={{ x: springX, y: springY }}
+            style={{
+                x: shouldReduceMotion ? 0 : springX,
+                y: shouldReduceMotion ? 0 : springY,
+            }}
             className={widthClasses}
         >
             {children}
@@ -77,6 +84,20 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     );
 
     if (href) {
+        const isInternalInertiaRoute = href.startsWith('/') && !target;
+        if (isInternalInertiaRoute) {
+            return (
+                <Link
+                    href={href}
+                    onClick={onClick}
+                    aria-label={ariaLabel}
+                    className={`${widthClasses} ${focusClasses} ${className}`}
+                >
+                    {content}
+                </Link>
+            );
+        }
+
         return (
             <a
                 href={href}
@@ -84,7 +105,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
                 target={target}
                 rel={rel}
                 aria-label={ariaLabel}
-                className={`${widthClasses} ${className}`}
+                className={`${widthClasses} ${focusClasses} ${className}`}
             >
                 {content}
             </a>
@@ -96,7 +117,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
             type={type}
             onClick={onClick}
             aria-label={ariaLabel}
-            className={`${widthClasses} ${className}`}
+            className={`${widthClasses} ${focusClasses} ${className}`}
         >
             {content}
         </button>
