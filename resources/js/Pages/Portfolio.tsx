@@ -6,7 +6,6 @@ import { About } from './Portfolio/Sections/About';
 import { Experience } from './Portfolio/Sections/Experience';
 import { Projects } from './Portfolio/Sections/Projects';
 import { TechStack } from './Portfolio/Sections/TechStack';
-import { Services } from './Portfolio/Sections/Services';
 import { Contact } from './Portfolio/Sections/Contact';
 import { PortfolioPageProps } from '@/types';
 
@@ -26,7 +25,6 @@ export default function Portfolio({ projects, cvUrl }: PortfolioPageProps) {
             <Experience />
             <Projects projects={projects} />
             <TechStack />
-            <Services />
             <Contact />
         </AppLayout>
     );

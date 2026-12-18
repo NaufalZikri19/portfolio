@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 export const TechStack: React.FC = () => {
     const shouldReduceMotion = Boolean(useReducedMotion());
+
     const categories = [
         {
             subtitle: 'Analisis, ERP & Proses Bisnis',
@@ -33,53 +34,69 @@ export const TechStack: React.FC = () => {
         },
     ];
 
+    const workflowSteps = [
+        {
+            step: '01',
+            title: 'Pemetaan Bisnis',
+            detail: 'Identifikasi hambatan operasional dan perumusan spesifikasi fungsional sistem.',
+        },
+        {
+            step: '02',
+            title: 'Struktur Data & ERP',
+            detail: 'Perancangan skema SQL, konfigurasi modul Odoo ERP, atau integrasi Laravel & AI.',
+        },
+        {
+            step: '03',
+            title: 'Validasi Operasional',
+            detail: 'Uji kestabilan di lingkungan produksi dan evaluasi efisiensi terukur.',
+        },
+    ];
+
     return (
-        <section className="py-16 sm:py-24 relative" id="techstack">
+        <section className="py-12 sm:py-20 lg:py-24 border-b border-[#e4e2dc]" id="techstack">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <motion.div
-                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
-                    className="border-b border-[#1c202a] pb-6 mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.45 }}
+                    className="border-b border-[#e4e2dc] pb-5 mb-2 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-2.5 md:gap-4"
                 >
-                    <div>
-                        <h2 className="font-headline-md font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight [text-wrap:balance]">
-                            Matriks Teknologi &amp; Kapabilitas
-                        </h2>
-                    </div>
-                    <p className="font-label-mono text-xs text-on-surface-subtle md:text-right max-w-sm">
-                        Standar teknologi untuk sistem aplikasi web dan proses bisnis yang stabil dan terukur
+                    <h2 className="font-headline-md font-bold text-2xl sm:text-3xl md:text-4xl text-[#111318] tracking-tight [text-wrap:balance]">
+                        Kapabilitas &amp; Pendekatan Kerja
+                    </h2>
+                    <p className="font-label-mono text-xs text-on-surface-subtle md:text-right max-w-sm leading-relaxed">
+                        Teknologi, keahlian operasional, dan alur eksekusi dari pemetaan hingga validasi produksi
                     </p>
                 </motion.div>
 
-                {/* 2x2 Hairline Matrix Grid */}
+                {/* Card-free 2x2 Hairline Editorial Specification Matrix */}
                 <motion.div
-                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.5 }}
-                    className="rounded-xl border border-[#1c202a] bg-[#0f1117] overflow-hidden grid grid-cols-1 md:grid-cols-2"
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.45 }}
+                    className="grid grid-cols-1 md:grid-cols-2 border-b border-[#e4e2dc]"
                 >
                     {categories.map((cat, idx) => {
                         const cellBorders = [
-                            'border-b border-[#1c202a] md:border-r',
-                            'border-b border-[#1c202a]',
-                            'border-b md:border-b-0 border-[#1c202a] md:border-r',
-                            '',
+                            'border-b border-[#e4e2dc] md:border-r md:pr-10',
+                            'border-b border-[#e4e2dc] md:pl-10',
+                            'border-b md:border-b-0 border-[#e4e2dc] md:border-r md:pr-10',
+                            'md:pl-10',
                         ][idx];
 
                         return (
                             <div
                                 key={cat.title}
-                                className={`p-6 sm:p-8 min-w-0 flex flex-col justify-between gap-5 ${cellBorders}`}
+                                className={`py-6 sm:py-8 min-w-0 flex flex-col justify-between gap-4 sm:gap-5 ${cellBorders}`}
                             >
                                 <div>
                                     <div className="text-xs font-label-mono text-accent font-medium mb-1.5">
                                         {cat.subtitle}
                                     </div>
-                                    <h3 className="font-headline-md font-bold text-lg text-white mb-2 [text-wrap:balance]">
+                                    <h3 className="font-headline-md font-bold text-lg sm:text-xl text-[#111318] mb-2 [text-wrap:balance]">
                                         {cat.title}
                                     </h3>
                                     <p className="font-body-md text-sm text-on-surface-variant leading-relaxed [text-wrap:pretty]">
@@ -87,25 +104,56 @@ export const TechStack: React.FC = () => {
                                     </p>
                                 </div>
 
-                                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#1c202a]">
-                                    {cat.skills.map(skill => {
+                                <div className="pt-3.5 sm:pt-4 border-t border-[#e4e2dc] font-label-mono text-xs leading-relaxed text-[#111318]">
+                                    {cat.skills.map((skill, sIdx) => {
                                         const isHl = cat.highlights?.includes(skill);
                                         return (
-                                            <span
-                                                key={skill}
-                                                className={`px-2.5 py-1 rounded text-xs font-label-mono ${isHl
-                                                        ? 'bg-accent text-on-accent font-medium'
-                                                        : 'bg-[#161922] border border-[#1c202a] text-white'
-                                                    }`}
-                                            >
-                                                {skill}
-                                            </span>
+                                            <React.Fragment key={skill}>
+                                                {sIdx > 0 && (
+                                                    <span aria-hidden="true" className="text-[#cbc7be] mx-1.5">
+                                                        ·
+                                                    </span>
+                                                )}
+                                                <span className={isHl ? 'text-accent font-semibold' : ''}>
+                                                    {skill}
+                                                </span>
+                                            </React.Fragment>
                                         );
                                     })}
                                 </div>
                             </div>
                         );
                     })}
+                </motion.div>
+
+                {/* Integrated 3-Step Execution Approach */}
+                <motion.div
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ duration: shouldReduceMotion ? 0.25 : 0.45 }}
+                    className="mt-8 rounded-xl border border-[#e4e2dc] bg-[#f3f2ee] p-5 sm:p-7"
+                >
+                    <div className="font-label-mono text-xs text-on-surface-subtle uppercase tracking-wider mb-4">
+                        Alur Kerja Sistem
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                        {workflowSteps.map(phase => (
+                            <div key={phase.step} className="min-w-0 flex items-start gap-3">
+                                <span className="font-label-mono text-xs font-semibold text-accent tabular-nums pt-0.5 shrink-0">
+                                    {phase.step}
+                                </span>
+                                <div className="min-w-0">
+                                    <h3 className="font-headline-md font-semibold text-sm text-[#111318] [text-wrap:balance]">
+                                        {phase.title}
+                                    </h3>
+                                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mt-1 [text-wrap:pretty]">
+                                        {phase.detail}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </motion.div>
             </div>
         </section>

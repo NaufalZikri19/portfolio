@@ -7,6 +7,15 @@ import { createRoot } from 'react-dom/client';
 
 const defaultTitle = 'Naufal Zikri Hilmy — Business & System Analyst • ERP & IT Operations';
 
+if (typeof window !== 'undefined') {
+    if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
+}
+
 createInertiaApp({
     title: (title) => (title ? title : defaultTitle),
     resolve: (name) => {
@@ -20,7 +29,7 @@ createInertiaApp({
         }
     },
     progress: {
-        color: '#9bb8ff',
+        color: '#1e40af',
         showSpinner: true,
     },
 });

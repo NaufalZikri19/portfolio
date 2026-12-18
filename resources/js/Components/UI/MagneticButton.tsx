@@ -66,7 +66,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
 
     const widthClasses = fullWidth ? 'block w-full sm:inline-block sm:w-auto' : 'inline-block';
     const focusClasses =
-        'rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090c]';
+        'rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafaf8]';
 
     const content = (
         <motion.div

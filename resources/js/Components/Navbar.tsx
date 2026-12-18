@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Link, usePage } from '@inertiajs/react';
 import { useLenis } from 'lenis/react';
 import { Home, User, Layers, Terminal, MessageSquare, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface NavItem {
     id: string;
@@ -14,7 +15,6 @@ const NAV_ITEMS: NavItem[] = [
     { id: 'experience', label: 'Pengalaman' },
     { id: 'projects', label: 'Proyek' },
     { id: 'techstack', label: 'Keahlian' },
-    { id: 'services', label: 'Layanan' },
 ];
 
 const MOBILE_TABS = [
@@ -31,18 +31,16 @@ const SECTION_LABELS: Record<string, string> = {
     experience: 'Pengalaman',
     projects: 'Proyek',
     techstack: 'Keahlian',
-    services: 'Layanan',
     contact: 'Kontak',
 };
 
 /** Section IDs in DOM order for scroll-spy. */
-const SECTION_IDS = ['about', 'experience', 'projects', 'techstack', 'services', 'contact'];
+const SECTION_IDS = ['about', 'experience', 'projects', 'techstack', 'contact'];
 
 export const Navbar: React.FC = () => {
     const lenis = useLenis();
     const { url } = usePage();
     const shouldReduceMotion = Boolean(useReducedMotion());
-    // Treat home page as "/" or root with no pathname (edge case with Inertia hash routes)
     const isHomePage = url === '/' || url === '' || url.startsWith('/?');
 
     const [isPastHero, setIsPastHero] = useState<boolean>(false);
@@ -57,12 +55,9 @@ export const Navbar: React.FC = () => {
     const navLinksRef = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
     const pillContainerRef = useRef<HTMLDivElement>(null);
 
-    // ─── Scroll listener: collapse state + scroll-spy ───────────────────────
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY;
-
-            // Collapse past hero
             setIsPastHero(scrollY > 260);
 
             if (!isHomePage) return;
@@ -71,19 +66,16 @@ export const Navbar: React.FC = () => {
             const docHeight = document.documentElement.scrollHeight;
             const winHeight = window.innerHeight;
 
-            // Bottom of page → contact
             if (scrollY + winHeight >= docHeight - 80) {
                 setActiveSection('contact');
                 return;
             }
 
-            // Top of page → hero
             if (scrollY < 180) {
                 setActiveSection('hero');
                 return;
             }
 
-            // Find which section we're in
             for (const id of SECTION_IDS) {
                 const el = document.getElementById(id);
                 if (el) {
@@ -98,11 +90,10 @@ export const Navbar: React.FC = () => {
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll(); // run on mount
+        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, [isHomePage]);
 
-    // ─── Desktop active-pill indicator position ──────────────────────────────
     const updateIndicator = useCallback(() => {
         const activeEl = navLinksRef.current[activeSection];
         if (activeEl && pillContainerRef.current) {
@@ -121,7 +112,6 @@ export const Navbar: React.FC = () => {
         return () => clearTimeout(id);
     }, [updateIndicator, isPastHero, isManualExpanded]);
 
-    // ─── Close expanded navbar on outside click or Escape key ────────────────
     useEffect(() => {
         if (!isPastHero || !isManualExpanded) return;
 
@@ -145,11 +135,10 @@ export const Navbar: React.FC = () => {
         };
     }, [isPastHero, isManualExpanded]);
 
-    // ─── Smooth-scroll helper (Lenis integration with reduced-motion check) ──
     const scrollToSection = (sectionId: string) => {
         if (sectionId === 'hero') {
             if (lenis && !shouldReduceMotion) {
-                lenis.scrollTo(0, { duration: 1.2 });
+                lenis.scrollTo(0, { duration: 1.1 });
             } else {
                 window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
             }
@@ -158,9 +147,9 @@ export const Navbar: React.FC = () => {
         const target = document.getElementById(sectionId);
         if (target) {
             const isMobile = window.innerWidth < 768;
-            const offset = isMobile ? -16 : -76;
+            const offset = isMobile ? -16 : -80;
             if (lenis && !shouldReduceMotion) {
-                lenis.scrollTo(target, { offset, duration: 1.2 });
+                lenis.scrollTo(target, { offset, duration: 1.1 });
             } else {
                 const top = target.getBoundingClientRect().top + window.scrollY + offset;
                 window.scrollTo({ top, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
@@ -168,7 +157,6 @@ export const Navbar: React.FC = () => {
         }
     };
 
-    // ─── Nav link click ──────────────────────────────────────────────────────
     const handleNavClick = (sectionId: string, e: React.MouseEvent) => {
         if (isPastHero && isManualExpanded) {
             setIsManualExpanded(false);
@@ -180,12 +168,11 @@ export const Navbar: React.FC = () => {
         }
     };
 
-    // ─── Brand button ────────────────────────────────────────────────────────
     const handleBrandClick = () => {
         if (isPastHero) {
             setIsManualExpanded(prev => !prev);
         } else if (lenis && !shouldReduceMotion) {
-            lenis.scrollTo(0, { duration: 1.2 });
+            lenis.scrollTo(0, { duration: 1.1 });
         } else {
             window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
         }
@@ -194,33 +181,41 @@ export const Navbar: React.FC = () => {
     const isCollapsed = isPastHero && !isManualExpanded;
     const activeLabel = isHomePage ? (SECTION_LABELS[activeSection] || 'Beranda') : 'Studi Kasus';
 
+    const brandAriaLabel = isCollapsed
+        ? `Buka menu navigasi (posisi saat ini: ${activeLabel})`
+        : isPastHero
+          ? 'Tutup menu navigasi'
+          : 'Scroll ke atas';
+
     return (
         <>
-            {/* ── Desktop Floating Pill Navbar ── */}
+            {/* ── Desktop Floating Editorial Pill Navbar ── */}
             <header
                 id="navbar"
-                className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+                className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none max-w-[calc(100vw-2rem)]"
             >
                 <div
                     ref={pillContainerRef}
-                    className="pointer-events-auto relative flex items-center rounded-full bg-[#0f1117]/90 backdrop-blur-md border border-[#1c202a] shadow-[0_8px_30px_rgba(0,0,0,0.5)] p-1.5"
+                    className="pointer-events-auto relative flex items-center max-w-full rounded-full bg-white/92 backdrop-blur-md border border-[#e4e2dc] shadow-[0_6px_24px_rgba(17,19,24,0.06)] p-1.5"
                 >
                     {/* Brand / collapse toggle */}
                     <button
                         type="button"
                         onClick={handleBrandClick}
-                        aria-label={isCollapsed ? `Buka menu navigasi (posisi saat ini: ${activeLabel})` : 'Scroll ke atas'}
-                        aria-expanded={isCollapsed ? false : true}
-                        className="group flex items-center gap-2 px-3.5 py-1.5 rounded-full font-headline-md text-xs sm:text-sm font-bold tracking-tight text-white hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap cursor-pointer"
+                        aria-label={brandAriaLabel}
+                        aria-expanded={!isCollapsed}
+                        aria-controls="desktop-nav-panel"
+                        className="group flex items-center gap-2.5 px-3 py-1.5 rounded-full font-headline-md text-xs sm:text-sm font-bold tracking-tight text-[#111318] hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap cursor-pointer shrink-0"
                     >
+                        <BrandLogo size={22} />
                         <span>NAUFAL ZIKRI HILMY</span>
-                        <span className="text-accent ml-0.5">.</span>
                         {isCollapsed && (
                             <>
+                                <span aria-hidden="true" className="h-3.5 w-px bg-[#e4e2dc]" />
                                 <span className="font-label-mono text-xs font-normal text-on-surface-subtle">
-                                    • {activeLabel}
+                                    {activeLabel}
                                 </span>
-                                <span className="inline-flex items-center font-label-mono text-xs text-accent font-medium px-2.5 py-0.5 rounded-full bg-[#161922] border border-accent/30 tracking-wide">
+                                <span className="inline-flex items-center font-label-mono text-xs text-accent font-medium px-2.5 py-0.5 rounded-full bg-[#eef2ff] border border-[#1e40af]/15 tracking-wide">
                                     Menu
                                 </span>
                             </>
@@ -231,22 +226,23 @@ export const Navbar: React.FC = () => {
                     <AnimatePresence initial={false}>
                         {!isCollapsed && (
                             <motion.div
+                                id="desktop-nav-panel"
                                 key="nav-expanded"
                                 initial={shouldReduceMotion ? { opacity: 0 } : { width: 0, opacity: 0 }}
                                 animate={shouldReduceMotion ? { opacity: 1 } : { width: 'auto', opacity: 1 }}
                                 exit={shouldReduceMotion ? { opacity: 0 } : { width: 0, opacity: 0 }}
                                 transition={shouldReduceMotion ? { duration: 0.15 } : { duration: 0.26, ease: [0.4, 0, 0.2, 1] }}
                                 style={{ overflow: 'hidden' }}
-                                className="flex items-center gap-3 sm:gap-4 pr-1"
+                                className="flex items-center gap-2.5 lg:gap-3.5 pr-1 min-w-0"
                             >
                                 <nav
                                     id="desktop-nav"
                                     aria-label="Navigasi utama"
-                                    className="flex items-center relative p-0.5 rounded-full bg-[#161922]/70 border border-[#1c202a]"
+                                    className="flex items-center relative p-0.5 rounded-full bg-[#f3f2ee] border border-[#e4e2dc]"
                                 >
                                     {/* Sliding active pill background */}
                                     <motion.div
-                                        className="absolute h-[calc(100%-6px)] top-[3px] rounded-full bg-[#1e222e] border border-[#282d3b] pointer-events-none"
+                                        className="absolute h-[calc(100%-6px)] top-[3px] rounded-full bg-white border border-[#e4e2dc] shadow-[0_1px_3px_rgba(17,19,24,0.06)] pointer-events-none"
                                         animate={{
                                             left: indicatorStyle.left,
                                             width: indicatorStyle.width,
@@ -261,10 +257,10 @@ export const Navbar: React.FC = () => {
 
                                     {NAV_ITEMS.map(item => {
                                         const isActive = isHomePage && activeSection === item.id;
-                                        const linkClasses = `relative z-10 px-3.5 py-1.5 rounded-full text-xs font-label-mono transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                                        const linkClasses = `relative z-10 px-3 lg:px-3.5 py-1.5 rounded-full text-xs font-label-mono transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap ${
                                             isActive
-                                                ? 'text-accent font-semibold'
-                                                : 'text-on-surface-variant hover:text-white'
+                                                ? 'text-[#111318] font-semibold'
+                                                : 'text-on-surface-subtle hover:text-[#111318]'
                                         }`;
 
                                         if (!isHomePage) {
@@ -285,6 +281,7 @@ export const Navbar: React.FC = () => {
                                                 ref={el => { navLinksRef.current[item.id] = el; }}
                                                 href={`#${item.id}`}
                                                 onClick={e => handleNavClick(item.id, e)}
+                                                aria-current={isActive ? 'page' : undefined}
                                                 className={linkClasses}
                                             >
                                                 {item.label}
@@ -298,26 +295,26 @@ export const Navbar: React.FC = () => {
                                     <a
                                         href="#contact"
                                         onClick={e => handleNavClick('contact', e)}
-                                        className="min-h-[36px] inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-accent text-on-accent font-body-md font-semibold text-xs tracking-wide hover:bg-accent-hover transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap cursor-pointer"
+                                        className="min-h-[40px] inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#111318] text-white font-body-md font-semibold text-xs tracking-wide hover:bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap cursor-pointer shrink-0"
                                     >
                                         Hubungi Saya
                                     </a>
                                 ) : (
                                     <Link
                                         href="/#contact"
-                                        className="min-h-[36px] inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-accent text-on-accent font-body-md font-semibold text-xs tracking-wide hover:bg-accent-hover transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap"
+                                        className="min-h-[40px] inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#111318] text-white font-body-md font-semibold text-xs tracking-wide hover:bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
                                     >
                                         Hubungi Saya
                                     </Link>
                                 )}
 
-                                {/* Close button — shown when manually expanded past hero */}
+                                {/* Close button */}
                                 {isPastHero && isManualExpanded && (
                                     <button
                                         type="button"
                                         onClick={() => setIsManualExpanded(false)}
                                         aria-label="Tutup menu navigasi"
-                                        className="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-subtle hover:text-white hover:bg-[#161922] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                                        className="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-subtle hover:text-[#111318] hover:bg-[#f3f2ee] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0"
                                     >
                                         <X size={16} />
                                     </button>
@@ -332,7 +329,7 @@ export const Navbar: React.FC = () => {
             <nav
                 id="mobile-tab-bar"
                 aria-label="Navigasi bawah mobile"
-                className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#08090c]/90 backdrop-blur-md border-t border-[#1c202a] px-2 pt-1.5 pb-[calc(0.4rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_24px_rgba(0,0,0,0.5)]"
+                className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#fafaf8]/95 backdrop-blur-md border-t border-[#e4e2dc] px-2 pt-1.5 pb-[calc(0.4rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(17,19,24,0.06)]"
             >
                 <div className="grid grid-cols-5 items-center justify-around max-w-md mx-auto">
                     {MOBILE_TABS.map(tab => {
@@ -340,11 +337,10 @@ export const Navbar: React.FC = () => {
                         const isActive =
                             isHomePage &&
                             (activeSection === tab.id ||
-                                (tab.id === 'about' && activeSection === 'experience') ||
-                                (tab.id === 'techstack' && activeSection === 'services'));
+                                (tab.id === 'about' && activeSection === 'experience'));
 
-                        const tabClasses = `flex min-h-[44px] flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-150 active:scale-95 active:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
-                            isActive ? 'text-accent font-semibold' : 'text-on-surface-subtle hover:text-white'
+                        const tabClasses = `flex min-h-[44px] flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-150 active:scale-95 active:bg-black/[0.04] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                            isActive ? 'text-accent font-semibold' : 'text-on-surface-subtle hover:text-[#111318]'
                         }`;
 
                         const inner = (
@@ -352,7 +348,7 @@ export const Navbar: React.FC = () => {
                                 <div className="relative flex flex-col items-center">
                                     <Icon size={19} className="mb-0.5" />
                                     {isActive && (
-                                        <span className="absolute -top-1 -right-1.5 w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_6px_rgba(155,184,255,0.9)]" />
+                                        <span className="absolute -top-1 -right-1.5 w-1.5 h-1.5 rounded-full bg-accent" />
                                     )}
                                 </div>
                                 <span className="text-[10px] font-label-mono leading-tight tracking-tight">
